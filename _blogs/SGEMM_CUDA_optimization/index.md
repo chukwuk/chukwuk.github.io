@@ -14,9 +14,9 @@ skills:
 ---
 ## Introduction.
 
-Matrix multiplication is an important algorithm used in training and inference of large deep neural network models, in which the matrix multiplication algorithm for the large deep neural networks models run on GPU hardware because parallel processing of the output data. For the deep neural network models to be faster, the matrix multiplication algorithm should run efficiently on the GPU hardware. In this technical blog, I will discuss step by step on how to optimize matrix multiplication algorithm on NVIDIA GPU (RTX 5070 Ti) to get 93% performance of cuBLAS. cuBLAS is optimized NVIDIA library for basic linear algebra. The matrix size (M=10240,K=4096,N=4096) will be used for the step by step optimization discussion.  
+Matrix multiplication is an important algorithm used in training and inference of large deep neural network models, in which the matrix multiplication algorithm for the large deep neural networks models run on GPU hardware because parallel processing of the output data. For the deep neural network models to be faster, the matrix multiplication algorithm should run efficiently on the GPU hardware. In this technical blog, I will discuss step by step on how to optimize matrix multiplication algorithm on NVIDIA GPU (RTX 5070 Ti) to get 93% performance of cuBLAS. cuBLAS is an optimized NVIDIA library for basic linear algebra. The matrix size (M=10240,K=4096,N=4096) will be used for the step by step optimization discussion.  
 
-| Matrix Size (MxKxN) | fp32 Custom GEMM Kernel | cuBLAS  | Speedup |
+| Matrix Size (MxKxN) | fp32 Custom GEMM Kernel | cuBLAS fp32 GEMM Kernel | Speedup |
 | ------------------- | ----------------------- | ------- | ------- |
 | 4096x4096x4096    | 26.77 TFLOPS  | 30.07 TFLOPS | 0.89x |
 | 10240x4096x4096   | 28.22 TFLOPS  | 30.70 TFLOPS | 0.92x |
@@ -34,9 +34,6 @@ The matrix mutiplication to produce one output data involves element wise multip
 The Nvidia RTX 5070 Ti has a memory bandwith of 896GB/sec and has a fp32 compute throughput of 41 TFLOPS. Therefore, the theoretical time for the calculation is 8.29 milliseconds while the theoretical total time for data read and write is 0.54 milliseconds assuming the both total read and write is 470 MB. This simple theoretical calculation shows that the matrix multiplication is compute-bound.       
 
 
-## Kernel 1: Naive implementation.
-
-## Kernel 2: .
 ## Kernel 3: Shared Memory Cache-Blocking.
 
 
